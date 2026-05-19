@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Saif Mc Rag Koma! 🥺</title>
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden; 
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe8e8;
+        }
+        body {
+            text-align: center;
+            padding-top: 20px;
+        }
+        h1.main-text {
+            color: #b01a1a;
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 0 15px;
+            min-height: 70px;
+        }
+        .image-container {
+            margin: 10px auto;
+            max-width: 80%;
+            height: 40vh; /* ছবির হাইট ফিক্সড রাখলাম যেন স্ক্রিন বড় না হয় */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+        img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+        .question-text {
+            color: #333;
+            font-size: 18px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .button-group {
+            position: relative;
+            margin-top: 10px;
+        }
+        button {
+            font-size: 18px;
+            padding: 12px 25px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+        }
+        #yesBtn {
+            background-color: #4caf50;
+            color: white;
+        }
+        #noBtn {
+            background-color: #f44336;
+            color: white;
+            transition: left 0.1s ease, top 0.1s ease;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 class="main-text" id="statusText">Khankirput Ay Game Kheli! 🥺🙏</h1>
+
+    <div class="image-container">
+        <img id="mainImg" src="https://files.catbox.moe/xvvf7g.gif" alt="রাগ ভাঙানোর ছবি">
+    </div>
+
+    <p class="question-text" id="subText">Yes Or No ? 😢</p>
+    
+    <div class="button-group">
+        <button id="yesBtn" onclick="forgive()">Yes 🥰</button>
+        <button id="noBtn" onclick="clickNo()" onmouseover="moveButton()" ontouchstart="moveButton()">No  😡</button>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+
+        function clickNo() {
+            noClickCount++;
+            let heading = document.getElementById('statusText');
+            let subHeading = document.getElementById('subText');
+            let mainImage = document.getElementById('mainImg'); // ছবি বদলানোর জন্য এটাকে ধরলাম
+
+            if (noClickCount === 1) {
+                // ১. প্রথম ক্লিকে ডায়ালগ আর স্টিকার বসানোর জায়গা:
+                heading.innerHTML = "Ay Mc Rag pore kor 🥺";
+                subHeading.innerHTML = "Joldi Game a Ay...";
+                
+                // এখানে ১ নম্বর ক্লিকে যে নতুন GIF দেখাতে চাস, তার লিঙ্ক বসাবি
+                // যেমন: mainImage.src = "তোর_IMGbb_Direct_Link_১_নম্বর_Gif.gif";
+                mainImage.src = "https://files.catbox.moe/447g9s.gif"; // Placeholder
+            } 
+            else if (noClickCount === 2) {
+                // ২. দ্বিতীয় ক্লিকে ডায়ালগ আর স্টিকার বসানোর জায়গা:
+                heading.innerHTML = "Joldi Yes te Click Kor Naile Khobor Ache😾";
+                subHeading.innerHTML = "একবার 'Yes' বাটনে ক্লিক কর না😭😭!"; // তোর স্ক্রিনশটের ডায়ালগ
+
+                // এখানে ২ নম্বর ক্লিকে যে GIF দেখাতে চাস, তার লিঙ্ক বসাবি
+                // যেমন: mainImage.src = "তোর_IMGbb_Direct_Link_২_নম্বর_Gif.gif";
+                mainImage.src = "https://files.catbox.moe/tgzbed.gif"; // Placeholder
+            } 
+            else if (noClickCount === 3) {
+                // ৩. তৃতীয় ক্লিকে ডায়ালগ আর স্টিকার বসানোর জায়গা (বাটন দৌড়ানোর সময়):
+                heading.innerHTML = "সাহস থাকলে এবার না বলে দেখ😾😾🔥";
+                subHeading.innerHTML = "Yes Ko Mc r Aja😾";
+                
+                // এখানে বাটন দৌড়ানোর সময় যে GIF দেখাতে চাস, তার লিঙ্ক বসাবি
+                // যেমন: mainImage.src = "তোর_IMGbb_Direct_Link_৩_নম্বর_Gif.gif";
+                mainImage.src = "https://files.catbox.moe/troueo.gif"; // Placeholder
+                
+                let btn = document.getElementById('noBtn');
+                btn.style.position = 'fixed';
+                triggerMove(btn);
+            }
+        }
+
+        // বাটন নড়াচড়ার লজিক (তোর স্ক্রিনশটের মতো করেই সেট করা)
+        function moveButton() {
+            if (noClickCount >= 3) {
+                let btn = document.getElementById('noBtn');
+                btn.style.position = 'fixed';
+                triggerMove(btn);
+            }
+        }
+
+        function triggerMove(btn) {
+            let padding = 40;
+            let maxX = window.innerWidth - btn.offsetWidth - padding;
+            let maxY = window.innerHeight - btn.offsetHeight - padding;
+
+            let x = Math.random() * (maxX - padding) + padding;
+            let y = Math.random() * (maxY - padding) + padding;
+
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // "মাফ করলাম" চাপলে যে কাস্টম ডায়ালগ আর ভিক্টরি GIF দিবি:
+        function forgive() {
+            let heading = document.getElementById('statusText');
+            let subHeading = document.getElementById('subText');
+            let mainImage = document.getElementById('mainImg');
+            
+            heading.innerHTML = "yee😍😍 Ami Jantam Tui Rag Kore thakbi Na😍";
+            subHeading.innerHTML = "Ok joldi aja আমি ওয়েট করছি😘😘🍟";
+            
+            // মাফ করে দিলে স্ক্রিনে যে ভিক্টরি বা হাসিমুখের GIF দিতে চাস, তার লিঙ্ক এখানে দিবি
+            // যেমন: mainImage.src = "তোর_IMGbb_Direct_Link_ভিক্টরি_Gif.gif";
+            mainImage.src = "https://files.catbox.moe/0how9d.gif"; // Placeholder
+            
+            document.getElementById('noBtn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
